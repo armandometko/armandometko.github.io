@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f1d">
+  <meta name="description" content="Armando Metko — IT Infrastructure Engineer specializing in network engineering, systems administration, cybersecurity awareness and IT operations.">
+  <title>Armando Metko | IT Infrastructure Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080f1d;
+      --surface: #101b2d;
+      --surface-2: #142239;
+      --surface-3: #1a2b45;
+      --text: #edf3fc;
+      --muted: #a7b6cb;
+      --muted-2: #7f91aa;
+      --line: rgba(157, 180, 211, .15);
+      --accent: #61d9d2;
+      --accent-2: #6b9cff;
+      --radius: 18px;
+      --shadow: 0 18px 55px rgba(0,0,0,.22);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 82% 4%, rgba(76,130,220,.13), transparent 34rem),
+        radial-gradient(ellipse at 8% 30%, rgba(64,196,190,.07), transparent 30rem),
+        var(--bg);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .site-nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8,15,29,.82); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-content { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font: 800 21px "Manrope", sans-serif; letter-spacing: -.8px; color: var(--text); white-space: nowrap; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 28px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+    .hero {
+      position: relative; overflow: hidden; min-height: 590px; display: flex; align-items: center;
+      padding: 112px 0 120px;
+      background: linear-gradient(115deg, rgba(14,28,48,.94), rgba(17,39,68,.76));
+      border-bottom: 1px solid var(--line);
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 460px; height: 460px; border-radius: 50%;
+      right: -100px; top: 30px; border: 1px solid rgba(97,217,210,.16);
+      box-shadow: 0 0 0 55px rgba(97,217,210,.025), 0 0 0 110px rgba(97,217,210,.02);
+      pointer-events: none;
+    }
+    .hero .container { position: relative; z-index: 1; }
+    .eyebrow { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; }
+    .hero h1 { max-width: 900px; margin: 22px 0 24px; font: 800 clamp(42px, 6.4vw, 76px)/1.12 "Manrope", sans-serif; letter-spacing: -3.2px; }
+    .hero h1 span { color: var(--accent-2); }
+    .hero p { max-width: 720px; color: #b6c5d9; font-size: 17px; line-height: 1.9; }
+    .button {
+      display: inline-flex; align-items: center; gap: 12px; margin-top: 34px; padding: 14px 22px;
+      border: 1px solid rgba(255,255,255,.12); border-radius: 10px;
+      color: #071321; background: linear-gradient(110deg, var(--accent), #8de6dc);
+      text-decoration: none; font-size: 13px; font-weight: 800;
+      box-shadow: 0 10px 28px rgba(67,205,196,.18); transition: transform .2s, box-shadow .2s;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(67,205,196,.25); }
+    section { padding: 104px 0; }
+    #about { background: linear-gradient(180deg, rgba(16,27,45,.96), rgba(12,22,38,.96)); border-bottom: 1px solid var(--line); }
+    .section-title { margin: 10px 0 12px; font: 800 clamp(30px, 4vw, 43px)/1.2 "Manrope", sans-serif; letter-spacing: -1.5px; }
+    .section-description { color: var(--muted); max-width: 760px; margin-bottom: 34px; font-size: 15px; }
+    .body-copy { max-width: 900px; margin: 20px 0 26px; color: #b7c5d8; }
+    .stat-card, .expertise-card, .project-card {
+      background: linear-gradient(145deg, rgba(24,41,65,.92), rgba(17,31,51,.96));
+      border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .stat-card { padding: 26px; min-height: 130px; }
+    .stat-card h3 { color: var(--accent); font: 800 25px "Manrope", sans-serif; margin-bottom: 5px; }
+    .stat-card p { color: var(--muted); font-size: 13px; }
+    #about .container > div:last-child { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 18px; margin-top: 38px; }
+    #expertise .container > div:last-child { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+    .expertise-card { padding: 25px; transition: transform .22s ease, border-color .22s ease; }
+    .expertise-card:hover, .project-card:hover { transform: translateY(-3px); border-color: rgba(97,217,210,.35); }
+    .expertise-card h3 { color: var(--accent); font: 700 17px "Manrope", sans-serif; margin-bottom: 10px; }
+    .expertise-card p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+    #projects { background: rgba(8,15,29,.4); }
+    .projects-intro { margin-bottom: 34px; }
+    .project-listing { display: grid; gap: 22px; }
+    .project-card { padding: clamp(24px, 4vw, 38px); transition: transform .22s ease, border-color .22s ease; }
+    .project-kicker { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 2px; margin-bottom: 12px; }
+    .project-title { font: 700 clamp(21px, 2.5vw, 27px)/1.35 "Manrope", sans-serif; letter-spacing: -.5px; margin-bottom: 14px; }
+    .project-copy { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .project-subtitle { color: var(--accent); font: 700 14px "Manrope", sans-serif; margin: 24px 0 10px; }
+    .project-list { color: var(--muted); padding-left: 21px; margin: 0 0 20px; font-size: 14px; }
+    .project-list li { padding-left: 4px; margin: 5px 0; }
+    .project-list li::marker { color: var(--accent-2); }
+    .tag { display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 7px; background: rgba(107,156,255,.11); border: 1px solid rgba(107,156,255,.17); color: #c6d7f3; font-size: 11px; font-weight: 600; }
+    .project-card div:has(> .tag) { display: flex; flex-wrap: wrap; gap: 8px; }
+    .project-card a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .project-card a:hover { text-decoration: underline; }
+    .project-card div:has(> h4) { margin-top: 24px; padding: 20px; background: rgba(97,217,210,.06); border: 1px solid rgba(97,217,210,.18); border-radius: 12px; }
+    #contact { background: linear-gradient(180deg, #101b2d, #0b1525); border-top: 1px solid var(--line); }
+    #contact .container > p { color: var(--muted); margin: 12px 0; }
+    #contact a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    #contact a:hover { text-decoration: underline; }
+    footer { padding: 28px 20px; text-align: center; border-top: 1px solid var(--line); color: var(--muted-2); font-size: 12px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    @media (max-width: 850px) {
+      #expertise .container > div:last-child { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .hero { min-height: 520px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 34px, var(--max)); }
+      .nav-content { padding: 15px 0; align-items: flex-start; flex-direction: column; gap: 12px; }
+      .nav-links { gap: 10px 19px; }
+      .nav-links a { font-size: 12px; }
+      .hero { min-height: 0; padding: 86px 0 92px; }
+      .hero h1 { letter-spacing: -1.8px; }
+      .hero p { font-size: 15px; }
+      section { padding: 76px 0; }
+      #expertise .container > div:last-child { grid-template-columns: 1fr; }
+      .project-card { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-content">
+      <a class="logo" href="#home" aria-label="Armando Metko home">ARM<span>.</span>METKO</a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container">
+<div class="container">
+<div class="subtitle eyebrow">
+            IT INFRASTRUCTURE ENGINEER
+        </div>
+<h1>
+            Building Secure &amp;<br/>
+<span>Reliable IT Infrastructure.</span>
+</h1>
+<p>
+            Welcome to my professional portfolio.
+            I am Armando Metko, an IT Infrastructure Engineer
+            specializing in network engineering, systems
+            administration, cybersecurity awareness and IT operations.
+        </p>
+<a class="button" href="#projects">
+            Explore My Projects →
+        </a>
+</div>
+</div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+<div class="subtitle eyebrow">GET TO KNOW ME</div>
+<h2 class="section-title">About Me</h2>
+<p class="section-description body-copy">
+            IT Infrastructure Engineer | Network Engineering |
+            Systems Administration | Cybersecurity
+        </p>
+<p class="body-copy">
+            I blend IT engineering, network operations, and
+            cybersecurity awareness to build secure, scalable,
+            and high-performing infrastructures.
+
+            Holding a Bachelor's degree in Business Informatics
+            and more than 50 industry certifications, I combine
+            technical expertise with strong business alignment.
+            My experience spans network engineering, system
+            administration, infrastructure deployment, and IT
+            operations.
+
+            I take a proactive and analytical approach, focusing
+            on reliability, security, and continuous improvement.
+            My goal is to help organizations strengthen their
+            IT foundations through smart architecture, optimized
+            processes, and future-ready technology solutions.
+        </p>
+<div>
+<div class="stat-card">
+<h3>
+                    50+
+                </h3>
+<p class="body-copy">
+                    Industry Certifications
+                </p>
+</div>
+<div class="stat-card">
+<h3>
+                    Business Informatics
+                </h3>
+<p class="body-copy">
+                    Academic Background
+                </p>
+</div>
+<div class="stat-card">
+<h3>
+                    Infrastructure
+                </h3>
+<p class="body-copy">
+                    Professional Focus
+                </p>
+</div>
+</div>
+</div>
+  </section>
+
+  <section id="expertise">
+    <div class="container">
+<div class="subtitle eyebrow">WHAT I WORK WITH</div>
+<h2 class="section-title">Technical Expertise</h2>
+<p class="section-description">
+            Technologies, platforms and technical domains
+            across my infrastructure engineering experience.
+        </p>
+<div>
+<div class="expertise-card">
+<h3>Network Engineering</h3>
+<p>
+                    TCP/IP, IPv4, IPv6, DNS, DHCP, VLANs,
+                    Routing, Switching, WLAN and Network Design.
+                </p>
+</div>
+<div class="expertise-card">
+<h3>Systems Administration</h3>
+<p>
+                    Linux, Debian, Ubuntu, Windows Systems,
+                    VMware, Virtualization and Server Management.
+                </p>
+</div>
+<div class="expertise-card">
+<h3>Cybersecurity</h3>
+<p>
+                    Network Security, System Hardening,
+                    Vulnerability Management and Access Control.
+                </p>
+</div>
+<div class="expertise-card">
+<h3>IT Operations</h3>
+<p>
+                    IT Support, Troubleshooting, Monitoring,
+                    Documentation and Incident Management.
+                </p>
+</div>
+<div class="expertise-card">
+<h3>Infrastructure Projects</h3>
+<p>
+                    Deployment Planning, Technical Coordination,
+                    Change Management and Implementation.
+                </p>
+</div>
+<div class="expertise-card">
+<h3>Tools &amp; Platforms</h3>
+<p>
+                    Cisco IOS, Cisco Meraki, Rapid7 Insight,
+                    VMware vCenter and Cisco Packet Tracer.
+                </p>
+</div>
+</div>
+</div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="projects-intro">
+        <div class="eyebrow">SELECTED WORK</div>
+        <h2 class="section-title">Projects &amp; Case Studies</h2>
+        <p class="section-description">Explore my academic and professional projects.</p>
+      </div>
+      <div class="project-listing"><div class="project-card">
+<div class="project-kicker">
+        PROJECT 01 | MANAGEMENT INFORMATION SYSTEMS
+    </div>
+<h3 class="project-title">
+        Computer-Based Information Systems (CBIS) of Airports
+    </h3>
+<p class="project-copy">
+        Academic research project conducted as part of the
+        Management Information Systems course, examining
+        how computer-based information systems transform
+        airport operations, passenger services and aviation
+        infrastructure.
+    </p>
+<h4 class="project-subtitle">
+        Project Overview
+    </h4>
+<p class="project-copy">
+        Explored the evolution of airport information systems,
+        from traditional operational processes to modern
+        integrated digital platforms. Analysed how information
+        technology supports operational efficiency, business
+        processes, passenger management and aviation services.
+    </p>
+<h4 class="project-subtitle">
+        Key Areas of Research
+    </h4>
+<ul class="project-list">
+<li>Flight Information Display Systems (FIDS)</li>
+<li>Departure Control Systems (DCS)</li>
+<li>WorldTracer baggage tracking systems</li>
+<li>Public Announcement Systems (PAS)</li>
+<li>Global Distribution Systems (GDS)</li>
+<li>Airport operational processes and IT integration</li>
+<li>Rapid Application Development (RAD) and prototyping</li>
+</ul>
+<h4 class="project-subtitle">
+        Skills &amp; Competencies
+    </h4>
+<div>
+<span class="tag">Information Systems</span>
+<span class="tag">IT Research</span>
+<span class="tag">Business Process Analysis</span>
+<span class="tag">Documentation</span>
+<span class="tag">Project Management</span>
+<span class="tag">Problem Solving</span>
+</div>
+</div>
+<div class="project-card">
+<div class="project-kicker">
+        PROJECT 02 | WEB DEVELOPMENT
+    </div>
+<h3 class="project-title">
+        Website Development – Interactive Gym Website
+    </h3>
+<p class="project-copy">
+        Developed a comprehensive and responsive gym website
+        as part of the Web Programming course at the University
+        of Tirana. The project focused on creating an engaging
+        digital platform for fitness enthusiasts, providing
+        access to workout programmes, training schedules
+        and nutritional guidance.
+    </p>
+<h4 class="project-subtitle">
+        Key Features
+    </h4>
+<ul class="project-list">
+<li>
+            Responsive Navigation: User-friendly navigation
+            menu designed for intuitive website browsing.
+        </li>
+<li>
+            Interactive BMI Calculator: Enabled users to
+            calculate their Body Mass Index and access
+            relevant fitness recommendations.
+        </li>
+<li>
+            Registration Forms: Developed user registration
+            interfaces to support platform interaction.
+        </li>
+<li>
+            Multimedia Integration: Incorporated images
+            and videos to improve user engagement.
+        </li>
+<li>
+            Responsive Design: Optimised the website
+            for desktop, tablet and mobile devices.
+        </li>
+</ul>
+<h4 class="project-subtitle">
+        Technologies Used
+    </h4>
+<div>
+<span class="tag">HTML5</span>
+<span class="tag">CSS3</span>
+<span class="tag">JavaScript</span>
+<span class="tag">Responsive Web Design</span>
+</div>
+<h4 class="project-subtitle">
+        Skills &amp; Competencies
+    </h4>
+<div>
+<span class="tag">Web Development</span>
+<span class="tag">Frontend Development</span>
+<span class="tag">Problem Solving</span>
+<span class="tag">Project Management</span>
+<span class="tag">Teamwork</span>
+</div>
+</div>
+<div class="project-card">
+<div class="project-kicker">
+        PROJECT 03 | NETWORK ENGINEERING
+    </div>
+<h3 class="project-title">
+        Bachelor Thesis: Integrated Scenario for Network
+        Implementation and Management – From Theory to Practice
+    </h3>
+<p class="project-copy">
+        Academic engineering project focused on the design,
+        implementation, configuration and management of a
+        computer network, using the Faculty of Economy,
+        University of Tirana, as a case study.
+        
+        The thesis explored communication between network
+        users and servers, infrastructure components,
+        connectivity requirements and the practical
+        implementation of a functional network environment.
+    </p>
+<h4 class="project-subtitle">
+        Project Objectives
+    </h4>
+<ul class="project-list">
+<li>Understand the architecture and operation of computer networks.</li>
+<li>Identify networking devices and their respective functions.</li>
+<li>Design and simulate a university network infrastructure.</li>
+<li>Configure network devices and establish connectivity.</li>
+<li>Explore network administration, maintenance and troubleshooting.</li>
+<li>Improve infrastructure reliability and minimise network downtime.</li>
+</ul>
+<h4 class="project-subtitle">
+        Technical Implementation
+    </h4>
+<ul class="project-list">
+<li>Cisco Packet Tracer network simulation.</li>
+<li>Network topology design and infrastructure planning.</li>
+<li>IPv4 and IPv6 addressing and subnetting.</li>
+<li>Routing and switching configuration.</li>
+<li>DHCP and DNS network services.</li>
+<li>Ethernet connectivity, cabling and port configuration.</li>
+<li>Network security, access control and firewall concepts.</li>
+<li>Technical documentation and troubleshooting procedures.</li>
+</ul>
+<h4 class="project-subtitle">
+        Tools &amp; Technologies
+    </h4>
+<div>
+<span class="tag">Cisco Packet Tracer</span>
+<span class="tag">Cisco IOS</span>
+<span class="tag">IPv4 / IPv6</span>
+<span class="tag">DHCP</span>
+<span class="tag">DNS</span>
+<span class="tag">Routing &amp; Switching</span>
+</div>
+<h4 class="project-subtitle">
+        Skills &amp; Competencies
+    </h4>
+<div>
+<span class="tag">Network Design</span>
+<span class="tag">Network Administration</span>
+<span class="tag">Subnetting</span>
+<span class="tag">Network Security</span>
+<span class="tag">Troubleshooting</span>
+<span class="tag">Technical Documentation</span>
+<span class="tag">Engineering Simulation</span>
+</div>
+</div>
+<div class="project-card">
+<div class="project-kicker">
+        PROJECT 04 | NETWORK &amp; WIRELESS INFRASTRUCTURE
+    </div>
+<h3 class="project-title">
+        WLAN Infrastructure Implementation for Educational Institutions
+    </h3>
+<p class="project-copy">
+        Led the design, implementation and configuration of
+        wireless LAN infrastructure for educational institutions,
+        enabling students and pedagogical staff to access the
+        Akelius learning platform through reliable and secure
+        network connectivity.
+    </p>
+<h4 class="project-subtitle">
+        Infrastructure Design &amp; Planning
+    </h4>
+<ul class="project-list">
+<li>Designed network infrastructure according to individual school requirements.</li>
+<li>Conducted onsite assessments to determine network layouts and cabling requirements.</li>
+<li>Planned wireless connectivity to support reliable coverage across school premises.</li>
+</ul>
+<h4 class="project-subtitle">
+        Implementation &amp; Configuration
+    </h4>
+<ul class="project-list">
+<li>Implemented and configured WLAN infrastructure and wireless routers.</li>
+<li>Prepared and configured Lenovo tablets with the required educational applications.</li>
+<li>Integrated Lenovo tablets with BenQ 75-inch interactive touch displays.</li>
+<li>Configured network connectivity and validated device communication.</li>
+<li>Performed end-to-end testing to ensure reliable access to the Akelius platform.</li>
+</ul>
+<h4 class="project-subtitle">
+        Testing, Documentation &amp; Support
+    </h4>
+<ul class="project-list">
+<li>Performed connectivity testing and network troubleshooting.</li>
+<li>Documented network configurations and infrastructure deployments.</li>
+<li>Delivered training sessions to pedagogical staff on device and network usage.</li>
+<li>Provided onsite and remote technical support and maintenance.</li>
+</ul>
+<h4 class="project-subtitle">
+        Technologies &amp; Infrastructure
+    </h4>
+<div>
+<span class="tag">WLAN / Wi-Fi</span>
+<span class="tag">Lenovo Tablets</span>
+<span class="tag">BenQ Interactive Displays</span>
+<span class="tag">DHCP</span>
+<span class="tag">IPv4</span>
+<span class="tag">Wireless Routers</span>
+<span class="tag">Akelius Platform</span>
+</div>
+<h4 class="project-subtitle">
+        Skills &amp; Competencies
+    </h4>
+<div>
+<span class="tag">Network Design</span>
+<span class="tag">Wireless Communications</span>
+<span class="tag">Network Implementation</span>
+<span class="tag">Troubleshooting</span>
+<span class="tag">Technical Documentation</span>
+<span class="tag">IT Support</span>
+<span class="tag">Project Management</span>
+</div>
+</div>
+<div class="project-card">
+<div class="project-kicker">
+        PROJECT 05 | LINUX &amp; SYSTEM ADMINISTRATION
+    </div>
+<h3 class="project-title">
+        Deployment of Discourse Forum on Ubuntu 18.04
+    </h3>
+<p class="project-copy">
+        Deployed and maintained a Discourse discussion platform
+        on a Linux server running Ubuntu 18.04, covering server
+        preparation, operating system configuration, network
+        redundancy, secure domain connectivity and email services.
+        The project resulted in the deployment of the
+        1future-platform for the University of Tirana.
+    </p>
+<h4 class="project-subtitle">
+        Server Infrastructure &amp; Deployment
+    </h4>
+<ul class="project-list">
+<li>Prepared and configured the Linux server environment.</li>
+<li>Installed and optimised Ubuntu 18.04.</li>
+<li>Deployed and configured the Discourse forum platform.</li>
+<li>Implemented and tested network redundancy to support service availability.</li>
+<li>Connected the server to its domain for public accessibility.</li>
+<li>Implemented SSL certificates to secure connections.</li>
+</ul>
+<h4 class="project-subtitle">
+        Email Services &amp; Infrastructure Operations
+    </h4>
+<ul class="project-list">
+<li>Configured SMTP and IMAP email services.</li>
+<li>Tested email communication and provided ongoing support.</li>
+<li>Performed regular backups and server health monitoring.</li>
+<li>Created and maintained infrastructure snapshots using VMware vCenter.</li>
+<li>Supported operational reliability and troubleshooting.</li>
+<li>Collaborated on the design and final presentation of the platform.</li>
+</ul>
+<h4 class="project-subtitle">
+        Technical Support &amp; Knowledge Transfer
+    </h4>
+<p class="project-copy">
+        Delivered technical support and consulted with
+        pedagogical staff at the University of Tirana,
+        recommending operational best practices to minimise
+        downtime and maintain server effectiveness.
+    </p>
+<h4 class="project-subtitle">
+        Technologies &amp; Platforms
+    </h4>
+<div>
+<span class="tag">Ubuntu 18.04</span>
+<span class="tag">Linux</span>
+<span class="tag">Discourse</span>
+<span class="tag">VMware vCenter</span>
+<span class="tag">DNS</span>
+<span class="tag">SSL/TLS</span>
+<span class="tag">SMTP / IMAP</span>
+<span class="tag">Virtualization</span>
+</div>
+<h4 class="project-subtitle">
+        Skills &amp; Competencies
+    </h4>
+<div>
+<span class="tag">Linux Administration</span>
+<span class="tag">System Administration</span>
+<span class="tag">Network Redundancy</span>
+<span class="tag">Server Deployment</span>
+<span class="tag">Network Security</span>
+<span class="tag">Backup &amp; Monitoring</span>
+<span class="tag">Troubleshooting</span>
+<span class="tag">Documentation</span>
+</div>
+<div>
+<h4 class="project-subtitle">
+            Live Platform
+        </h4>
+<p class="project-copy">
+            Explore the deployed platform:
+        </p>
+<a href="https://1future.feut.edu.al/" rel="noopener noreferrer" target="_blank">
+            Visit 1future Platform →
+        </a>
+</div>
+</div>
+<div class="project-card">
+<div class="project-kicker">
+        PROJECT 06 | ENTERPRISE PLATFORM OPERATIONS
+    </div>
+<h3 class="project-title">
+        Lea Reply Management System – AI-Powered Supply Chain Platform
+    </h3>
+<p class="project-copy">
+        Managed and supported an AI-powered supply chain and
+        process orchestration platform, focusing on operational
+        stability, application support, workflow analysis and
+        efficient incident resolution.
+
+        Worked closely with the platform's architecture and
+        functional components to understand system dependencies,
+        troubleshoot technical issues and support business-critical
+        operational workflows.
+    </p>
+<h4 class="project-subtitle">
+        Platform Management &amp; Operations
+    </h4>
+<ul class="project-list">
+<li>Managed daily operational support of the Lea Reply Management System.</li>
+<li>Analysed platform architecture, application components and business workflows.</li>
+<li>Investigated and resolved platform-related technical issues.</li>
+<li>Supported operational stability and continuity across business processes.</li>
+<li>Collaborated with internal teams to improve platform usability and workflow efficiency.</li>
+</ul>
+<h4 class="project-subtitle">
+        Documentation &amp; Knowledge Management
+    </h4>
+<ul class="project-list">
+<li>Created technical documentation and troubleshooting guides.</li>
+<li>Developed internal knowledge base resources.</li>
+<li>Documented operational procedures to support knowledge transfer.</li>
+<li>Improved incident response processes through structured documentation.</li>
+</ul>
+<h4 class="project-subtitle">
+        User Training &amp; Technical Support
+    </h4>
+<ul class="project-list">
+<li>Delivered user training sessions to improve platform adoption.</li>
+<li>Supported users in understanding application functionality and workflows.</li>
+<li>Provided technical assistance and guidance during operational incidents.</li>
+<li>Promoted consistent support practices and knowledge sharing across teams.</li>
+</ul>
+<h4 class="project-subtitle">
+        Core Competencies
+    </h4>
+<div>
+<span class="tag">Enterprise Platform Management</span>
+<span class="tag">System Administration</span>
+<span class="tag">Workflow Analysis</span>
+<span class="tag">Troubleshooting</span>
+<span class="tag">Incident Management</span>
+<span class="tag">Technical Documentation</span>
+<span class="tag">User Management</span>
+<span class="tag">Knowledge Transfer</span>
+<span class="tag">Customer Support</span>
+</div>
+</div>
+<div class="project-card">
+<div class="project-kicker">
+        PROJECT 07 | CYBERSECURITY &amp; NETWORK INFRASTRUCTURE
+    </div>
+<h3 class="project-title">
+        Rapid7 Insight Network Sensor Deployment
+    </h3>
+<p class="project-copy">
+        Served as Project Manager, responsible for coordinating
+        the end-to-end deployment of Rapid7 Insight Network Sensor
+        infrastructure across multiple office environments.
+        The initiative focused on delivering secure, reliable
+        and scalable network visibility through dedicated
+        monitoring infrastructure and integration with the
+        Rapid7 Insight platform.
+    </p>
+<h4 class="project-subtitle">
+        Infrastructure Assessment &amp; Deployment
+    </h4>
+<ul class="project-list">
+<li>Conducted infrastructure assessments covering hardware, operating system, networking and software dependencies.</li>
+<li>Prepared physical hosts and installed and configured Debian Linux.</li>
+<li>Deployed the Rapid7 Insight Agent and verified successful platform registration.</li>
+<li>Installed monitoring appliances in data-centre racks.</li>
+<li>Configured dedicated 10Gb monitoring and 1Gb internet interfaces.</li>
+<li>Validated sensor connectivity and communication with Rapid7 cloud services.</li>
+</ul>
+<h4 class="project-subtitle">
+        Network Integration &amp; Security
+    </h4>
+<ul class="project-list">
+<li>Coordinated with network engineering teams to implement SPAN / port mirroring through formal change-management processes.</li>
+<li>Configured Linux network interfaces, DNS resolution and system settings.</li>
+<li>Applied system hardening principles and disabled unnecessary interfaces to reduce the attack surface.</li>
+<li>Validated TCP/IP connectivity, DNS resolution and external platform communication.</li>
+<li>Performed end-to-end operational testing to verify packet ingestion and network traffic visibility.</li>
+<li>Troubleshot Linux, networking, connectivity and agent-related issues throughout deployment.</li>
+</ul>
+<h4 class="project-subtitle">
+        Project Management &amp; Documentation
+    </h4>
+<ul class="project-list">
+<li>Managed deployment coordination across multiple office environments.</li>
+<li>Produced technical documentation covering architecture, prerequisites, configuration and troubleshooting.</li>
+<li>Delivered cross-team technical training and knowledge transfer.</li>
+<li>Established a repeatable deployment methodology to support future infrastructure rollouts.</li>
+<li>Coordinated technical activities with network engineering and infrastructure stakeholders.</li>
+</ul>
+<h4 class="project-subtitle">
+        Technologies &amp; Platforms
+    </h4>
+<div>
+<span class="tag">Rapid7 Insight</span>
+<span class="tag">Debian Linux</span>
+<span class="tag">Cisco Meraki</span>
+<span class="tag">SPAN / Port Mirroring</span>
+<span class="tag">TCP/IP</span>
+<span class="tag">DNS</span>
+<span class="tag">10Gb Networking</span>
+<span class="tag">Linux Hardening</span>
+</div>
+<h4 class="project-subtitle">
+        Skills &amp; Competencies
+    </h4>
+<div>
+<span class="tag">Project Management</span>
+<span class="tag">Network Engineering</span>
+<span class="tag">Cybersecurity</span>
+<span class="tag">Infrastructure Deployment</span>
+<span class="tag">Linux Administration</span>
+<span class="tag">Network Monitoring</span>
+<span class="tag">Network Security</span>
+<span class="tag">Troubleshooting</span>
+<span class="tag">Technical Documentation</span>
+<span class="tag">Change Management</span>
+</div>
+</div>
+<div class="project-card">
+<div class="project-kicker">
+        PROJECT 08 | IT INFRASTRUCTURE &amp; ENDPOINT MANAGEMENT
+    </div>
+<h3 class="project-title">
+        Visitor Management System (VMS) Implementation
+    </h3>
+<p class="project-copy">
+        Supported the technical implementation and onsite
+        deployment of a Visitor Management System across
+        office environments, focusing on IT infrastructure,
+        endpoint configuration, network connectivity,
+        hardware integration and operational readiness.
+
+        The project involved integrating dedicated iPad
+        check-in terminals, kiosk hardware and automated
+        visitor badge printing into a complete operational
+        workstation.
+    </p>
+<h4 class="project-subtitle">
+        Endpoint Configuration &amp; Kiosk Deployment
+    </h4>
+<ul class="project-list">
+<li>Prepared and configured iPad devices for dedicated visitor check-in operations.</li>
+<li>Configured the iPad and Bouncepad kiosk environment for controlled and reliable operation.</li>
+<li>Applied appropriate endpoint configuration and security controls for unattended use.</li>
+<li>Validated device readiness and application functionality.</li>
+</ul>
+<h4 class="project-subtitle">
+        Network &amp; Hardware Integration
+    </h4>
+<ul class="project-list">
+<li>Configured and validated network connectivity for VMS devices and peripherals.</li>
+<li>Deployed and configured the Brother QL-820NWB label printer.</li>
+<li>Integrated the iPad, printer, label media and kiosk hardware into a complete workstation.</li>
+<li>Tested connectivity and automated visitor badge printing functionality.</li>
+<li>Diagnosed and resolved network, peripheral and hardware-related issues.</li>
+</ul>
+<h4 class="project-subtitle">
+        Deployment, Security &amp; Operational Readiness
+    </h4>
+<ul class="project-list">
+<li>Performed end-to-end testing of visitor registration, check-in and badge printing workflows.</li>
+<li>Applied suitable endpoint security controls for dedicated visitor terminals.</li>
+<li>Identified, documented and tracked hardware within the IT asset environment.</li>
+<li>Produced technical documentation covering deployed equipment and configuration.</li>
+<li>Coordinated with IT teams, office stakeholders and the VMS solution provider.</li>
+</ul>
+<h4 class="project-subtitle">
+        Technologies &amp; Hardware
+    </h4>
+<div>
+<span class="tag">Apple iPad</span>
+<span class="tag">Bouncepad Kiosk</span>
+<span class="tag">Brother QL-820NWB</span>
+<span class="tag">Wireless Networking</span>
+<span class="tag">Endpoint Configuration</span>
+<span class="tag">IT Asset Management</span>
+</div>
+<h4 class="project-subtitle">
+        Skills &amp; Competencies
+    </h4>
+<div>
+<span class="tag">IT Infrastructure</span>
+<span class="tag">Endpoint Management</span>
+<span class="tag">Hardware Integration</span>
+<span class="tag">Network Troubleshooting</span>
+<span class="tag">IT Asset Management</span>
+<span class="tag">Endpoint Security</span>
+<span class="tag">Project Management</span>
+<span class="tag">Technical Documentation</span>
+<span class="tag">IT Procurement</span>
+</div>
+</div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+<h2 class="section-title">Contact</h2>
+<p>
+            Email:
+            <a href="mailto:armandometko09@gmail.com">
+                armandometko09@gmail.com
+            </a>
+</p>
+<p>
+            LinkedIn:
+            <a href="https://www.linkedin.com/in/armando-metko-6a39901b5/">
+                Visit my LinkedIn
+            </a>
+</p>
+<p>
+            GitHub:
+            <a href="https://github.com/armandometko">
+                Visit my GitHub
+            </a>
+</p>
+</div>
+  </section>
+
+  <footer>© 2026 Armando Metko | IT Infrastructure Engineer</footer>
+</body>
+</html>
