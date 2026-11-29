@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
+  
+<style>
     :root {
       color-scheme: dark;
       --bg: #080f1d;
@@ -26,8 +27,10 @@
       --shadow: 0 18px 55px rgba(0,0,0,.22);
       --max: 1160px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
     body {
       font-family: "DM Sans", sans-serif;
       color: var(--text);
@@ -38,36 +41,77 @@
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
+
     a { color: inherit; }
     .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+
     .site-nav {
       position: sticky; top: 0; z-index: 20;
       background: rgba(8,15,29,.82); backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
     }
-    .nav-content { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .logo { font: 800 21px "Manrope", sans-serif; letter-spacing: -.8px; color: var(--text); white-space: nowrap; }
-    .logo span { color: var(--accent); }
+
+    .nav-content {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Professional navigation branding */
+    .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .logo-name {
+      font-family: "Manrope", sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .logo-role {
+      font-family: "DM Sans", sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--muted-2);
+      line-height: 1.4;
+    }
+
     .nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 28px; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; transition: color .2s ease; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+
     .hero {
       position: relative; overflow: hidden; min-height: 590px; display: flex; align-items: center;
       padding: 112px 0 120px;
       background: linear-gradient(115deg, rgba(14,28,48,.94), rgba(17,39,68,.76));
       border-bottom: 1px solid var(--line);
     }
+
     .hero::after {
       content: ""; position: absolute; width: 460px; height: 460px; border-radius: 50%;
       right: -100px; top: 30px; border: 1px solid rgba(97,217,210,.16);
       box-shadow: 0 0 0 55px rgba(97,217,210,.025), 0 0 0 110px rgba(97,217,210,.02);
       pointer-events: none;
     }
+
     .hero .container { position: relative; z-index: 1; }
     .eyebrow { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; }
     .hero h1 { max-width: 900px; margin: 22px 0 24px; font: 800 clamp(42px, 6.4vw, 76px)/1.12 "Manrope", sans-serif; letter-spacing: -3.2px; }
     .hero h1 span { color: var(--accent-2); }
     .hero p { max-width: 720px; color: #b6c5d9; font-size: 17px; line-height: 1.9; }
+
     .button {
       display: inline-flex; align-items: center; gap: 12px; margin-top: 34px; padding: 14px 22px;
       border: 1px solid rgba(255,255,255,.12); border-radius: 10px;
@@ -75,34 +119,42 @@
       text-decoration: none; font-size: 13px; font-weight: 800;
       box-shadow: 0 10px 28px rgba(67,205,196,.18); transition: transform .2s, box-shadow .2s;
     }
+
     .button:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(67,205,196,.25); }
+
     section { padding: 104px 0; }
     #about { background: linear-gradient(180deg, rgba(16,27,45,.96), rgba(12,22,38,.96)); border-bottom: 1px solid var(--line); }
     .section-title { margin: 10px 0 12px; font: 800 clamp(30px, 4vw, 43px)/1.2 "Manrope", sans-serif; letter-spacing: -1.5px; }
     .section-description { color: var(--muted); max-width: 760px; margin-bottom: 34px; font-size: 15px; }
     .body-copy { max-width: 900px; margin: 20px 0 26px; color: #b7c5d8; }
+
     .stat-card, .expertise-card, .project-card {
       background: linear-gradient(145deg, rgba(24,41,65,.92), rgba(17,31,51,.96));
       border: 1px solid var(--line); border-radius: var(--radius);
       box-shadow: var(--shadow);
     }
+
     .stat-card { padding: 26px; min-height: 130px; }
     .stat-card h3 { color: var(--accent); font: 800 25px "Manrope", sans-serif; margin-bottom: 5px; }
     .stat-card p { color: var(--muted); font-size: 13px; }
     #about .container > div:last-child { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 18px; margin-top: 38px; }
     #expertise .container > div:last-child { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+
     .expertise-card { padding: 25px; transition: transform .22s ease, border-color .22s ease; }
     .expertise-card:hover, .project-card:hover { transform: translateY(-3px); border-color: rgba(97,217,210,.35); }
     .expertise-card h3 { color: var(--accent); font: 700 17px "Manrope", sans-serif; margin-bottom: 10px; }
     .expertise-card p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+
     #projects { background: rgba(8,15,29,.4); }
     .projects-intro { margin-bottom: 34px; }
+
     .project-listing {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 22px;
       align-items: stretch;
     }
+
     .project-card {
       display: flex;
       flex-direction: column;
@@ -111,6 +163,7 @@
       padding: clamp(24px, 4vw, 38px);
       transition: transform .22s ease, border-color .22s ease;
     }
+
     .project-kicker { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 2px; margin-bottom: 12px; }
     .project-title { font: 700 clamp(21px, 2.5vw, 27px)/1.35 "Manrope", sans-serif; letter-spacing: -.5px; margin-bottom: 14px; }
     .project-copy { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
@@ -123,16 +176,20 @@
     .project-card a { color: var(--accent); font-weight: 700; text-decoration: none; }
     .project-card a:hover { text-decoration: underline; }
     .project-card div:has(> h4) { margin-top: 24px; padding: 20px; background: rgba(97,217,210,.06); border: 1px solid rgba(97,217,210,.18); border-radius: 12px; }
+
     #contact { background: linear-gradient(180deg, #101b2d, #0b1525); border-top: 1px solid var(--line); }
     #contact .container > p { color: var(--muted); margin: 12px 0; }
     #contact a { color: var(--accent); text-decoration: none; font-weight: 600; }
     #contact a:hover { text-decoration: underline; }
+
     footer { padding: 28px 20px; text-align: center; border-top: 1px solid var(--line); color: var(--muted-2); font-size: 12px; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
     @media (max-width: 850px) {
       #expertise .container > div:last-child { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .hero { min-height: 520px; }
     }
+
     @media (max-width: 620px) {
       .container { width: min(100% - 34px, var(--max)); }
       .nav-content { padding: 15px 0; align-items: flex-start; flex-direction: column; gap: 12px; }
@@ -145,11 +202,13 @@
       #expertise .container > div:last-child { grid-template-columns: 1fr; }
       .project-card { min-height: 0; padding: 22px; }
     }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
-  </style>
+</style>
+
 </head>
 <body>
   <nav class="site-nav" aria-label="Main navigation">
